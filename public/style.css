@@ -1,0 +1,142 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.chat-box {
+  height: 400px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #fafafa;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+  font-size: 15px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  flex: 0 0 36px;
+  font-size: 14px;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse; /* avatar on the right */
+}
+
+.message.bot {
+  align-self: flex-start;
+}
+
+.bubble-content {
+  padding: 10px 14px;
+  border-radius: 18px;
+  max-width: 75%;
+  line-height: 1.45;
+  white-space: pre-wrap; /* preserve newlines for readability */
+  overflow-wrap: anywhere; /* break long words / URLs */
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  transition: transform .15s ease, opacity .15s ease;
+}
+
+.message.user .bubble-content {
+  background-color: #0d6efd; /* blue */
+  color: #fff;
+  text-align: right;
+  border-bottom-right-radius: 6px;
+}
+
+.message.bot .bubble-content {
+  background-color: #28a745; /* green */
+  color: #fff;
+  text-align: left;
+  border-bottom-left-radius: 6px;
+}
+
+.message.thinking .bubble-content {
+  background-color: #e9ecef;
+  color: #333;
+  font-style: italic;
+  opacity: 0.95;
+}
+
+.message.error .bubble-content {
+  background-color: #dc3545;
+  color: #fff;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* enter animation: start slightly offset & transparent, then transition to natural state */
+.message.enter .bubble-content {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.message.user.enter .bubble-content {
+  transform: translateY(6px) translateX(8px);
+}
+.message.bot.enter .bubble-content {
+  transform: translateY(6px) translateX(-8px);
+}
+
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0b5ed7;
+}
